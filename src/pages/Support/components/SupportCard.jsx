@@ -1,42 +1,17 @@
-import {
-  Box,
-  Button,
-  Card,
-  Checkbox,
-  Flex,
-  FormControl,
-  FormLabel,
-  HStack,
-  Icon,
-  Input,
-  Stack,
-  Text,
-  Textarea,
-} from "@chakra-ui/react";
-import React from "react";
-import { IoMdMail } from "react-icons/io";
+import { Box, Flex, Icon, Stack, Text, useColorModeValue } from "@chakra-ui/react";
+
 const SupportCard = ({ leftComponent, icon, title, text }) => {
+  const textPri = useColorModeValue("gray.900", "white");
+  const textSec = useColorModeValue("gray.500", "gray.400");
+
   return (
-    <Flex
-      gap={6}
-      justify="space-between"
-      flexDir={{
-        base: "column",
-        xl: "row",
-      }}
-    >
-      <Stack maxW="24rem">
-        <Icon as={icon} boxSize={6} color="p.purple" />
-        <Text fontWeight="medium" as="h1" textStyle="h1">
-          {title}
-        </Text>
-        <Text fontSize="sm" color="black.60">
-          {text}
-        </Text>
+    <Flex gap={8} align="flex-start" flexDir={{ base: "column", xl: "row" }}>
+      <Stack spacing={3} w={{ base: "full", xl: "280px" }} flexShrink={0}>
+        <Icon as={icon} boxSize={6} color="teal.500" />
+        <Text fontWeight="700" fontSize="lg" color={textPri}>{title}</Text>
+        <Text fontSize="sm" color={textSec} lineHeight="1.6">{text}</Text>
       </Stack>
-      <Box maxW="550px" w="full">
-        {leftComponent}
-      </Box>
+      <Box flex="1" maxW="600px">{leftComponent}</Box>
     </Flex>
   );
 };
